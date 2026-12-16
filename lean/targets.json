@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "acad4d336543a281d7d458be992fc59ef4fe63eedca575256593f1887c02d62b",
-      "source": {
-        "revision": "676b5bd9fee4141309d6f31050a2527b99d840cf",
-        "path": "README.md",
-        "sha256": "8bdf0d43c5ca22091cd82c6dc95feb57b0cd54514500a1498eb3b45263a0f3bd",
-        "authors": [
-          "Michael Shub",
-          "Steve Smale"
-        ],
-        "locator": "Rojas, arXiv:math/0304100v1, page 2, Section 1, Definition 1 and the Shub–Smale Tau Conjecture immediately following it. See also Smale’s second version (1998), Problem 4, page 5.",
-        "prior_credit": "Michael Shub and Steve Smale posed the integer-root question in their complexity research. Smale lists it as Problem 4. J. Maurice Rojas gives the precise universal bound used here. Formal Conjectures provides the straight-line-program relation adapted in this target."
-      },
       "reading": {
         "en": {
           "statement": "Does there exist an absolute constant $\\kappa>0$ such that every nonzero univariate integer polynomial $f\\in\\mathbb{Z}[X]$ has at most $(\\tau(f)+1)^\\kappa$ distinct integer roots? Can one choose a single exponent so that the following inequality holds for all such polynomials?\n$$\n\\#\\{a\\in\\mathbb{Z}: f(a)=0\\}\\leq \\bigl(\\tau(f)+1\\bigr)^\\kappa\n$$",
@@ -36,7 +23,44 @@
           "title": "舒布–斯梅尔 τ 猜想",
           "value": "若相异整数根数可由无额外常数的直线程序长度多项式控制，就能分离复数 Blum–Shub–Smale 模型的确定性与非确定性多项式时间类。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "零多项式排除。两个初值可在零步输出，常数一无根，变量恰有根零。负整数根保留，重根只计一次。同一步可使用同一个旧值两次。",
+        "correspondence": {
+          "conclusion": "存在一个对所有多项式通用的正指数。不同整数根每个计一次。用最短程序就得到文字版的根数上界。",
+          "correspondence": "每个多项式都可从初值构造。任何可达长度都不小于最短长度，所以最短长度版经幂的单调性推出所有可达长度版。反向代入最短程序。正实指数可上取整，正整数指数也可视为正实指数。",
+          "definitions": "初值是常数一和变量，后续只用加、减、乘，每次增加一步。Lean 的列表从前端加值并保留旧值，正好记录同一程序可用的中间结果。",
+          "hypotheses": "冻结稿与 Lean 都要求一元整系数多项式非零。目标额外列出的有效上下文与成员条件合在一起表示指定输出确由该长度的程序取得。",
+          "reviewer": "site-review-YSuGM2Tx0vt8U71UK1Dkkz8ssCI7F4yoDU3Snczz85k",
+          "scope": "管理详情保留 Rojas 为精确题面的首条引文，并用 Smale 的 1998 年第二版注明两位提出者。复数模型的复杂度分离是该猜想的后果。题仓登记为开放问题，主站主类型为猜想。",
+          "source_statement": "逐页对照 Rojas 的 arXiv 第一版第 2 页第 1 节定义 1 和紧接的猜想，以及 Smale 作者第二版第 5 页第 4 题。Rojas 规定本稿采用的非零条件和最短长度加一的底数。"
+        },
+        "dependencies": "程序关系在冻结文件内定义。Mathlib 提供整数、多项式、根多重集和有限集。归功所指固定 Formal Conjectures 提交用于对照关系和整数根成员刻画。",
+        "domains": "一元整数系数多项式、作为根的整数、作为门数的自然数及作为统一指数的正自然数。根数在去重后的有限集上取值。",
+        "evidence": {
+          "audit_sha256": "9a8dfc145557915263ab59e94de7a7634763af0c2a78dc9a146ad7f77a98e0e2",
+          "owner_pull_request": 1,
+          "proposal_sha256": "27d622d8ab96ae866b2f4bcd2432c05ca779df7a869ae1438d2cf53aa6384a51"
+        },
+        "nonvacuity": "从一可通过加减得到任意整数，从变量用乘法构造幂，把各项相加可得任意整系数多项式。故最短长度有见证，非零假设也确有实例。",
+        "preparer": "site-publication-676b5bd9fee4141309d6f31050a2527b99d840cf",
+        "reviewer": "site-review-YSuGM2Tx0vt8U71UK1Dkkz8ssCI7F4yoDU3Snczz85k",
+        "source_sha256": "8bdf0d43c5ca22091cd82c6dc95feb57b0cd54514500a1498eb3b45263a0f3bd",
+        "target_digest": "acad4d336543a281d7d458be992fc59ef4fe63eedca575256593f1887c02d62b"
+      },
+      "source": {
+        "authors": [
+          "Michael Shub",
+          "Steve Smale"
+        ],
+        "locator": "Rojas, arXiv:math/0304100v1, page 2, Section 1, Definition 1 and the Shub–Smale Tau Conjecture immediately following it. See also Smale’s second version (1998), Problem 4, page 5.",
+        "path": "README.md",
+        "prior_credit": "Michael Shub and Steve Smale posed the integer-root question in their complexity research. Smale lists it as Problem 4. J. Maurice Rojas gives the precise universal bound used here. Formal Conjectures provides the straight-line-program relation adapted in this target.",
+        "revision": "676b5bd9fee4141309d6f31050a2527b99d840cf",
+        "sha256": "8bdf0d43c5ca22091cd82c6dc95feb57b0cd54514500a1498eb3b45263a0f3bd"
+      },
+      "state": "ready",
+      "target_digest": "acad4d336543a281d7d458be992fc59ef4fe63eedca575256593f1887c02d62b"
     }
   }
 }
