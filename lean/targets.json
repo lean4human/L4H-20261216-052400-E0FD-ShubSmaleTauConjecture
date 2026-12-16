@@ -15,9 +15,9 @@
       "state": "preparing",
       "target_digest": "acad4d336543a281d7d458be992fc59ef4fe63eedca575256593f1887c02d62b",
       "source": {
-        "revision": "cbee84d1368940183797491b1f8fa4332c466a28",
+        "revision": "676b5bd9fee4141309d6f31050a2527b99d840cf",
         "path": "README.md",
-        "sha256": "3da3ea9b3aef53af26dc54576d47cad41fcdb36e0673e955d6d3b43508fcce3f",
+        "sha256": "8bdf0d43c5ca22091cd82c6dc95feb57b0cd54514500a1498eb3b45263a0f3bd",
         "authors": [
           "Michael Shub",
           "Steve Smale"
