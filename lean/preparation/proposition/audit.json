@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "零步时底数是一，变量有一个整数根，常数一没有整数根。两者都满足界，增大指数也无需改变零步界。",
+      "clause": "uniform-exponent",
+      "conclusion": "全称界要求这一指数对每个输出都成立。正整数见证同时也是 Rojas 版所允许的正实数见证。",
+      "definitions": "Rojas 的底数为最短长度加一。底数至少为一，所以任意正实指数都能上取整为一个仍适用的正整数指数。",
+      "dependencies": "指数等价只用自然数嵌入实数和底数至少为一时的指数单调性。Lean 根数的表示另依赖 Mathlib。",
+      "hypotheses": "只对非零一元整系数多项式施加根数界，且形式陈述要求该输出确实出现在有效程序的上下文里。",
+      "nonvacuity": "逐次用乘法构造幂，再用一的重复加法和减法构造有符号系数，可达任意整系数多项式。",
+      "quantifiers": "同一个正指数先于多项式、程序长度和上下文选择，适用于整个范围。",
+      "scope_and_credit": "首条引文的 Rojas 第 2 页给出所用的归一化。Smale 第二版第 5 页第 4 题把问题归于他和 Michael Shub，并写有普适前因子。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "常数一的根集为空，变量的唯一根是整数零。任意其他多项式若可达，都至少需要一步。",
+      "clause": "initial-values",
+      "conclusion": "零步可选择初始列表里的任一多项式。这个约定使两个初值的最短长度都是零。",
+      "definitions": "初值为整系数多项式中的常数一和变量本身。上下文保留所有已经得到的值供后续步骤使用。",
+      "dependencies": "此条依赖 TauSLPBuilds 的初始构造、整数多项式中的一与变量，以及列表成员关系。",
+      "hypotheses": "起始列表没有任意整数常数。零可以从一减一构造，因此目标可表达含零中间值的程序。",
+      "nonvacuity": "初始构造给出两个真实的非零输出实例，一次减法还可从变量与一得到新的非零输出。",
+      "quantifiers": "零步构造固定为恰含两个初值的列表，所有有效程序都由这个构造向后扩展。",
+      "scope_and_credit": "Smale 第二版第 5 页与 Rojas 第 2 页都以一和变量为起点。冻结稿明确容许初值作为零步输出。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "从两个相同的一作差可以得到零，从两个相同的变量相乘可以得到平方。相同操作数与中间零均被允许。",
+      "clause": "permitted-operations",
+      "conclusion": "对关系的构造归纳得到每条形式推导都对应一个允许的程序。反过来逐步追加每个合法操作可重建推导。",
+      "definitions": "三个构造分别在上下文前端加入和、差或积，并把长度加一。原列表保留，因而旧结果继续可用。",
+      "dependencies": "三个递推构造穷尽 TauSLPBuilds 的新增步骤。运算来自整系数多项式环，操作数可用性来自列表成员关系。",
+      "hypotheses": "每个构造同时要求上一上下文已经有效并要求两个操作数都在其中，从而保证依赖顺序。",
+      "nonvacuity": "用变量与一作差，再把结果与自己相乘，是一个有效的两步程序，根一虽有重数但只计一次。",
+      "quantifiers": "每条递推规则独立选择两个先前已有的操作数，因此同一步可以重复选择一个值。",
+      "scope_and_credit": "运算范围逐项对应 Smale 第 4 题和 Rojas 定义 1。固定提交的 Formal Conjectures 提供了改写前的关系定义。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "输出在初始列表时可截为零步。若为了后续无关计算继续扩展上下文，所得更长程序的右侧只会增大。",
+      "clause": "minimum-length",
+      "conclusion": "由最短长度界推出 Lean 界时，可达长度至少等于最短长度，且正整数幂对底数单调。反向只需代入最短程序。",
+      "definitions": "对给定输出，取包含它的可达上下文的最小门数。若输出提前出现，截断到该步即可得到以它为指定输出的程序。",
+      "dependencies": "双向论证使用自然数良序、正整数幂的底数单调性，以及追加一步之后旧值仍在列表中这一性质。",
+      "hypotheses": "所有整数系数都能从一构造，保留中间结果可将有限个单项式相加。因此每个多项式的可达门数集合非空。",
+      "nonvacuity": "例如先用变量减一，再把两份结果相乘。第一个结果仍在第二个上下文里，且第一步已足够输出它。",
+      "quantifiers": "Lean 对所有已达长度和上下文量化。取最短可达长度的程序代入，就得到原题对每个非零输出的界。",
+      "scope_and_credit": "无除法的最短长度取自 Smale 第 4 题与 Rojas 定义 1。全称可达长度是冻结 Lean 目标采用的等价写法。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "变量的根为零，变量加一有负整数根，变量的平方仍只有一个相异整数根。非零常数没有根。",
+      "clause": "distinct-integer-roots",
+      "conclusion": "有限集的基数正是相异整数根数，Lean 的小于等于关系保留了题面允许达到上界的情形。",
+      "definitions": "整系数多项式在整数处求值。对非零多项式，Mathlib 的根多重集记录这些整数根，转为有限集后按元素计数。",
+      "dependencies": "依赖整数为整环以及 Mathlib 对非零多项式的根多重集成员刻画，再用有限集去除重复元素。",
+      "hypotheses": "非零条件保障根集有限，并使 Mathlib 的根成员刻画适用。零多项式在每个整数处都为零。",
+      "nonvacuity": "变量减一的平方有一个相异整数根。变量的平方减一有两个相异整数根，分别为一和负一。",
+      "quantifiers": "每个非零多项式的所有整数根进入同一个集合，根可以是负数、零或正数。统一指数在多项式之前量化。",
+      "scope_and_credit": "Rojas 第 2 页明确限定非零整系数多项式与相异整数根。Smale 第 4 题同样明确计相异整数根。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "27d622d8ab96ae866b2f4bcd2432c05ca779df7a869ae1438d2cf53aa6384a51",
+  "repository": "lean4human/L4H-20261216-052400-E0FD-ShubSmaleTauConjecture",
+  "reviewer_operation": "site-review-YSuGM2Tx0vt8U71UK1Dkkz8ssCI7F4yoDU3Snczz85k",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Rojas 第 2 页定义 1 覆盖两项初值、允许的三种操作和最短长度，紧接的猜想给出非零范围、相异整数根及统一正指数。Smale 第二版第 5 页第 4 题给出同一渐近问题并明确两位提出者。对正长度，底数至少为二，增大指数即可吸收 Smale 式的固定正前因子。零步的常数一和变量可直接核算，分别有零个和一个根。冻结中英题面与假设支持全部量词和边界。Lean 对可达长度的全称界与最短长度界双向等价，且允许把原文正实指数上取整。",
+  "source_digest": "8bdf0d43c5ca22091cd82c6dc95feb57b0cd54514500a1498eb3b45263a0f3bd",
+  "target_id": "proposition"
+}

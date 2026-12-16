@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Does there exist an absolute constant $\\kappa>0$ such that every nonzero univariate integer polynomial $f\\in\\mathbb{Z}[X]$ has at most $(\\tau(f)+1)^\\kappa$ distinct integer roots? Can one choose a single exponent so that the following inequality holds for all such polynomials?\n$$\n\\#\\{a\\in\\mathbb{Z}: f(a)=0\\}\\leq \\bigl(\\tau(f)+1\\bigr)^\\kappa\n$$",
+      "id": "uniform-exponent",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∃ c : ℕ, 0 < c ∧\n    ∀ (f : Polynomial ℤ) (k : ℕ) (ctx : List (Polynomial ℤ)),\n      f ≠ 0 → TauSLPBuilds k ctx → f ∈ ctx →\n        f.roots.toFinset.card ≤ (k + 1) ^ c",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "直线程序以多项式 $1$ 和 $X$ 为初值。每一步从已有多项式中取两个作加法、减法或乘法，并保存结果。已有值可以反复使用，同一步的两个操作数也可以相同。程序不使用除法。免费提供的初值只有 $1$ 和 $X$。程序长度是新增的算术步骤数。",
+      "id": "initial-values",
+      "lean_fragment": "inductive TauSLPBuilds : ℕ → List (Polynomial ℤ) → Prop\n  | initial : TauSLPBuilds 0 [1, Polynomial.X]",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each subsequent step appends the sum, difference, or product of two previously available polynomials. A value can be reused, including for both operands of a step. Division is excluded.",
+      "id": "permitted-operations",
+      "lean_fragment": "  | add {k ctx p q} :\n      TauSLPBuilds k ctx → p ∈ ctx → q ∈ ctx → TauSLPBuilds (k + 1) ((p + q) :: ctx)\n  | sub {k ctx p q} :\n      TauSLPBuilds k ctx → p ∈ ctx → q ∈ ctx → TauSLPBuilds (k + 1) ((p - q) :: ctx)\n  | mul {k ctx p q} :\n      TauSLPBuilds k ctx → p ∈ ctx → q ∈ ctx → TauSLPBuilds (k + 1) ((p * q) :: ctx)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The length is the number of appended arithmetic steps. The designated output is $f$, and $\\tau(f)$ is the minimum length of a program with that output. The two inputs can themselves be outputs of length zero.",
+      "id": "minimum-length",
+      "lean_fragment": "    ∀ (f : Polynomial ℤ) (k : ℕ) (ctx : List (Polynomial ℤ)),\n      f ≠ 0 → TauSLPBuilds k ctx → f ∈ ctx →\n        f.roots.toFinset.card ≤ (k + 1) ^ c",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "是否存在绝对常数 $\\kappa>0$，使每个非零一元整系数多项式 $f\\in\\mathbb{Z}[X]$ 至多有 $(\\tau(f)+1)^\\kappa$ 个相异整数根？能否选定一个指数，使下式对所有这样的多项式成立？\n$$\n\\#\\{a\\in\\mathbb{Z}: f(a)=0\\}\\leq \\bigl(\\tau(f)+1\\bigr)^\\kappa\n$$",
+      "id": "distinct-integer-roots",
+      "lean_fragment": "      f ≠ 0 → TauSLPBuilds k ctx → f ∈ ctx →\n        f.roots.toFinset.card ≤ (k + 1) ^ c",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-676b5bd9fee4141309d6f31050a2527b99d840cf",
+  "reading": {
+    "en": {
+      "contribution": "The formal target counts distinct integer roots and expresses the minimum-length bound by requiring the corresponding bound at every length that can produce the polynomial.",
+      "credit": "Michael Shub and Steve Smale posed the integer-root question. Smale recorded it as Problem 4, and J. Maurice Rojas stated the uniform bound used here. The target adapts the straight-line program relation from Formal Conjectures.",
+      "motivation": "A polynomial bound on distinct integer roots in terms of straight-line program length would separate deterministic and nondeterministic polynomial time in the Blum–Shub–Smale model over the complex numbers.",
+      "statement": "Does there exist an absolute constant $\\kappa>0$ such that every nonzero univariate integer polynomial $f\\in\\mathbb{Z}[X]$ has at most $(\\tau(f)+1)^\\kappa$ distinct integer roots? Can one choose a single exponent so that the following inequality holds for all such polynomials?\n$$\n\\#\\{a\\in\\mathbb{Z}: f(a)=0\\}\\leq \\bigl(\\tau(f)+1\\bigr)^\\kappa\n$$",
+      "title": "Shub–Smale Tau Conjecture"
+    },
+    "zh": {
+      "contribution": "形式目标对整数根去重，并在每个能产生该多项式的程序长度上要求相应的上界。这与在最短长度上要求上界等价。",
+      "credit": "迈克尔·舒布和史蒂夫·斯梅尔提出整数根问题。斯梅尔把它列为第 4 题。莫里斯·罗哈斯给出了本题采用的统一上界。直线程序关系改写自 Formal Conjectures。",
+      "motivation": "如果相异整数根数能由直线程序长度的多项式控制，就能在复数上的布卢姆–舒布–斯梅尔模型中分离确定性与非确定性多项式时间类。",
+      "statement": "是否存在绝对常数 $\\kappa>0$，使每个非零一元整系数多项式 $f\\in\\mathbb{Z}[X]$ 至多有 $(\\tau(f)+1)^\\kappa$ 个相异整数根？能否选定一个指数，使下式对所有这样的多项式成立？\n$$\n\\#\\{a\\in\\mathbb{Z}: f(a)=0\\}\\leq \\bigl(\\tau(f)+1\\bigr)^\\kappa\n$$",
+      "title": "舒布–斯梅尔 τ 猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261216-052400-E0FD-ShubSmaleTauConjecture",
+  "review_scope": {
+    "boundary_cases": "零多项式排除。两个初值可在零步输出，常数一无根，变量恰有根零。负整数根保留，重根只计一次。同一步可使用同一个旧值两次。",
+    "correspondence": {
+      "conclusion": "存在一个对所有多项式通用的正指数。不同整数根每个计一次。用最短程序就得到文字版的根数上界。",
+      "correspondence": "每个多项式都可从初值构造。任何可达长度都不小于最短长度，所以最短长度版经幂的单调性推出所有可达长度版。反向代入最短程序。正实指数可上取整，正整数指数也可视为正实指数。",
+      "definitions": "初值是常数一和变量，后续只用加、减、乘，每次增加一步。Lean 的列表从前端加值并保留旧值，正好记录同一程序可用的中间结果。",
+      "hypotheses": "冻结稿与 Lean 都要求一元整系数多项式非零。目标额外列出的有效上下文与成员条件合在一起表示指定输出确由该长度的程序取得。",
+      "reviewer": "site-review-YSuGM2Tx0vt8U71UK1Dkkz8ssCI7F4yoDU3Snczz85k",
+      "scope": "管理详情保留 Rojas 为精确题面的首条引文，并用 Smale 的 1998 年第二版注明两位提出者。复数模型的复杂度分离是该猜想的后果。题仓登记为开放问题，主站主类型为猜想。",
+      "source_statement": "逐页对照 Rojas 的 arXiv 第一版第 2 页第 1 节定义 1 和紧接的猜想，以及 Smale 作者第二版第 5 页第 4 题。Rojas 规定本稿采用的非零条件和最短长度加一的底数。"
+    },
+    "dependencies": "程序关系在冻结文件内定义。Mathlib 提供整数、多项式、根多重集和有限集。归功所指固定 Formal Conjectures 提交用于对照关系和整数根成员刻画。",
+    "domains": "一元整数系数多项式、作为根的整数、作为门数的自然数及作为统一指数的正自然数。根数在去重后的有限集上取值。",
+    "nonvacuity": "从一可通过加减得到任意整数，从变量用乘法构造幂，把各项相加可得任意整系数多项式。故最短长度有见证，非零假设也确有实例。",
+    "preparer": "site-publication-676b5bd9fee4141309d6f31050a2527b99d840cf",
+    "reviewer": "site-review-YSuGM2Tx0vt8U71UK1Dkkz8ssCI7F4yoDU3Snczz85k",
+    "source_sha256": "8bdf0d43c5ca22091cd82c6dc95feb57b0cd54514500a1498eb3b45263a0f3bd",
+    "target_digest": "acad4d336543a281d7d458be992fc59ef4fe63eedca575256593f1887c02d62b"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Michael Shub",
+      "Steve Smale"
+    ],
+    "locator": "Rojas, arXiv:math/0304100v1, page 2, Section 1, Definition 1 and the Shub–Smale Tau Conjecture immediately following it. See also Smale’s second version (1998), Problem 4, page 5.",
+    "path": "README.md",
+    "prior_credit": "Michael Shub and Steve Smale posed the integer-root question in their complexity research. Smale lists it as Problem 4. J. Maurice Rojas gives the precise universal bound used here. Formal Conjectures provides the straight-line-program relation adapted in this target.",
+    "revision": "676b5bd9fee4141309d6f31050a2527b99d840cf",
+    "sha256": "8bdf0d43c5ca22091cd82c6dc95feb57b0cd54514500a1498eb3b45263a0f3bd"
+  },
+  "source_digest": "8bdf0d43c5ca22091cd82c6dc95feb57b0cd54514500a1498eb3b45263a0f3bd",
+  "sources": {
+    "README.md": {
+      "sha256": "8bdf0d43c5ca22091cd82c6dc95feb57b0cd54514500a1498eb3b45263a0f3bd"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-\nThe straight-line-program relation is adapted from the Formal Conjectures Authors\n(Copyright 2026), under the Apache License, Version 2.0.\nhttps://www.apache.org/licenses/LICENSE-2.0\nUpstream: google-deepmind/formal-conjectures at 9bc65daced6ad17f08f3fada894af359ce75c38b,\nFormalConjectures/Wikipedia/ShubSmaleTauConjecture.lean, lines 46–52.\nThis version renames the relation and bounds the root count at every attainable length.\n-/\n\n/-- The available polynomials after exactly k gates, computed results newest first, then the two inputs. -/\ninductive TauSLPBuilds : ℕ → List (Polynomial ℤ) → Prop\n  | initial : TauSLPBuilds 0 [1, Polynomial.X]\n  | add {k ctx p q} :\n      TauSLPBuilds k ctx → p ∈ ctx → q ∈ ctx → TauSLPBuilds (k + 1) ((p + q) :: ctx)\n  | sub {k ctx p q} :\n      TauSLPBuilds k ctx → p ∈ ctx → q ∈ ctx → TauSLPBuilds (k + 1) ((p - q) :: ctx)\n  | mul {k ctx p q} :\n      TauSLPBuilds k ctx → p ∈ ctx → q ∈ ctx → TauSLPBuilds (k + 1) ((p * q) :: ctx)\n\n/-- The universal gate-count bound is equivalent to the bound at minimum length. -/\ndef wishpool_target_prop : Prop :=\n  ∃ c : ℕ, 0 < c ∧\n    ∀ (f : Polynomial ℤ) (k : ℕ) (ctx : List (Polynomial ℤ)),\n      f ≠ 0 → TauSLPBuilds k ctx → f ∈ ctx →\n        f.roots.toFinset.card ≤ (k + 1) ^ c\n",
+    "state": "preparing",
+    "target_digest": "acad4d336543a281d7d458be992fc59ef4fe63eedca575256593f1887c02d62b"
+  },
+  "target_id": "proposition"
+}
